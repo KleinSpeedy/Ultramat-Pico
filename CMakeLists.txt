@@ -9,13 +9,18 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS 1)
 
 pico_sdk_init()
 
-add_executable(${PROJECT_NAME} 
-    src/main.cpp)
+# Add AccelStepper Pico port
+add_subdirectory(${CMAKE_SOURCE_DIR}/ext/AccelStepper_Pico)
 
-target_link_libraries(${PROJECT_NAME} pico_stdlib)
-target_include_directories(${PROJECT_NAME} PRIVATE 
+add_executable(${PROJECT_NAME}
+    src/main.cpp
+)
+
+target_link_libraries(${PROJECT_NAME} pico_stdlib AccelStepper_Pico)
+target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/include
-    ${CMAKE_BINARY_DIR})
+    ${CMAKE_BINARY_DIR}
+)
 
 pico_enable_stdio_usb(${PROJECT_NAME} 1)
 pico_enable_stdio_uart(${PROJECT_NAME} 0)
