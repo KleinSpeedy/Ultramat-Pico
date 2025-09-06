@@ -1,0 +1,3 @@
+[submodule "ext/AccelStepper_Pico"]
+	path = ext/AccelStepper_Pico
+	url = git@github.com:KleinSpeedy/AccelStepper_Pico.git
