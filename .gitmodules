@@ -1,3 +1,6 @@
 [submodule "ext/AccelStepper_Pico"]
 	path = ext/AccelStepper_Pico
 	url = git@github.com:KleinSpeedy/AccelStepper_Pico.git
+[submodule "ext/nanopb"]
+	path = ext/nanopb
+	url = https://github.com/nanopb/nanopb.git
