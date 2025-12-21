@@ -1,0 +1,47 @@
+BasedOnStyle: LLVM
+Language: Cpp
+
+# ---- Braces ----
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterControlStatement: true
+  AfterEnum: true
+  AfterFunction: true
+  AfterNamespace: false   # <-- namespace stays on same line
+  AfterStruct: true
+  AfterUnion: true
+  BeforeCatch: true
+  BeforeElse: true
+  IndentBraces: false
+
+# ---- Enums ----
+AllowShortEnumsOnASingleLine: false
+
+# ---- Switch / case ----
+IndentCaseLabels: false
+IndentCaseBlocks: false
+AllowShortCaseLabelsOnASingleLine: false
+
+# ---- Indentation ----
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+
+# ---- Line breaking ----
+ColumnLimit: 80
+AllowShortIfStatementsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortBlocksOnASingleLine: Never
+
+# ---- Spacing ----
+SpaceBeforeParens: Never
+SpacesInParentheses: false
+SpaceInEmptyParentheses: false
+AccessModifierOffset: -4
+
+# ---- Pointer/reference style ----
+PointerAlignment: Right
+ReferenceAlignment: Right
