@@ -2,17 +2,16 @@
 
 // Pin definitions for Raspberry Pi Pico stepper control (CNC Shield + TMC2208)
 
-
 // === X Axis ===
-#define X_STEP_PIN   2   // Pico GPIO2 -> CNC Shield X-STEP
-#define X_DIR_PIN    3   // Pico GPIO3 -> CNC Shield X-DIR
+#define X_STEP_PIN 2 // Pico GPIO2 -> CNC Shield X-STEP
+#define X_DIR_PIN 3  // Pico GPIO3 -> CNC Shield X-DIR
 
 // === Y Axis ===
-#define Y_STEP_PIN   4   // Pico GPIO4 -> CNC Shield Y-STEP
-#define Y_DIR_PIN    5   // Pico GPIO5 -> CNC Shield Y-DIR
+#define Y_STEP_PIN 4 // Pico GPIO4 -> CNC Shield Y-STEP
+#define Y_DIR_PIN 5  // Pico GPIO5 -> CNC Shield Y-DIR
 
 // === Enable (shared by all drivers) ===
-#define ENABLE_PIN   6   // Pico GPIO6 -> CNC Shield EN (active LOW)
+#define ENABLE_PIN 6 // Pico GPIO6 -> CNC Shield EN (active LOW)
 
 // === Optional: Z axis (uncomment if used) ===
 // #define Z_STEP_PIN   7
