@@ -30,6 +30,7 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/ext/AccelStepper_Pico)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
+    src/motor_handler.cpp
     src/CommandHandler.cpp
     src/CommsHandler.cpp
     src/impl_commands.cpp

@@ -31,33 +31,6 @@ public:
     [[nodiscard]] virtual std::optional<Response> getResponse() = 0;
 };
 
-class RecipeStepCmd : public ICommand
-{
-public:
-    RecipeStepCmd(MotorHandler &motors, Message &msg)
-        : motors_{motors},
-          targetPos_{msg.payload.step.xPos}, count_{msg.payload.step.yCount}
-    {
-    }
-
-    virtual ~RecipeStepCmd()
-    {
-        motors_.disable();
-    }
-
-    SetupState setup() override;
-    ExecState execute() override;
-    std::optional<Response> getResponse() override
-    {
-        return std::nullopt;
-    }
-
-private:
-    MotorHandler &motors_;
-    const PositionX targetPos_;
-    const uint8_t count_;
-};
-
 class HelloThereCmd : public ICommand
 {
 public:
@@ -126,8 +99,13 @@ public:
     }
 
 private:
+    using MoveDirY = MotorHandler::MoveDirY;
+
     MotorHandler &motors_;
     const uint8_t count_;
+    uint8_t currentMoveCounter_{0};
+    // we always go up at first
+    MoveDirY currentDir_{MoveDirY::Up};
 };
 
 class StopCmd : public ICommand
@@ -160,6 +138,38 @@ template <typename... Ts> struct MaxSizeAlign
 {
     static constexpr std::size_t size = std::max({sizeof(Ts)...});
     static constexpr std::size_t align = std::max({alignof(Ts)...});
+};
+
+class RecipeStepCmd : public ICommand
+{
+public:
+    RecipeStepCmd(MotorHandler &motors, Message &msg)
+        : motors_{motors},
+          targetPos_{msg.payload.step.xPos}, count_{msg.payload.step.yCount},
+          xCmd_{MoveXCmd{motors_, targetPos_}}, yCmd_{MoveYCmd{motors, count_}}
+    {
+    }
+
+    virtual ~RecipeStepCmd()
+    {
+        motors_.disable();
+    }
+
+    SetupState setup() override;
+    ExecState execute() override;
+    std::optional<Response> getResponse() override
+    {
+        return std::nullopt;
+    }
+
+private:
+    MotorHandler &motors_;
+    // used for setup checking
+    const PositionX targetPos_;
+    const uint8_t count_;
+    // used for actual movement
+    MoveXCmd xCmd_;
+    MoveYCmd yCmd_;
 };
 
 // get max limits of all commands

@@ -1,5 +1,6 @@
 #include "CommandHandler.hpp"
 #include "commands.pb.h"
+#include "impl_commands.hpp"
 
 #include <cstring>
 
@@ -45,7 +46,9 @@ void CommandHandler::process()
     }
     case CmdStatus::Running:
     {
-        const auto res = currentCmd_->execute();
+        // TODO: Unify return values, stop this madness
+        auto res = currentCmd_->execute();
+        nextState = CmdStatus::Running;
         if(res == ES::Error)
         {
             nextState = CmdStatus::Error;
@@ -104,22 +107,28 @@ ICommand *CommandHandler::getNextCmd()
     switch(currentMsg_.type)
     {
     case CmdType_HELLO_THERE:
+    {
         return new(cmdBuffer_.data()) HelloThereCmd(motors_);
-
+    }
     case CmdType_RECIPE_STEP:
+    {
         return new(cmdBuffer_.data()) RecipeStepCmd(motors_, currentMsg_);
-
+    }
     case CmdType_MOVE_X:
+    {
         return new(cmdBuffer_.data())
             MoveXCmd(motors_, currentMsg_.payload.xPos);
-
+    }
     case CmdType_MOVE_Y:
+    {
         return new(cmdBuffer_.data())
             MoveYCmd(motors_, currentMsg_.payload.yCount);
-
+    }
     case CmdType_STOP:
+    {
         return new(cmdBuffer_.data())
             StopCmd(motors_, currentMsg_.payload.stopDefault);
+    }
 
     default:
         break;

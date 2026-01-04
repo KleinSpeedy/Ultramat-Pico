@@ -25,6 +25,7 @@ enum PositionX {
   FIVE = 5;
   SIX = 6;
   SEVEN = 7;
+  FINAL = 8;
 };
 
 // microcontroller version
