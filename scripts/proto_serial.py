@@ -2,6 +2,7 @@
 
 import commands_pb2
 import serial
+import time
 
 
 def AssignPayload(msg):
@@ -32,10 +33,10 @@ def PromptForMsg(msg):
 
 
 def main():
+    port = input("Input serial port (/dev/ttyACM0): ").strip() or '/dev/ttyACM0'
     while True:
         msg = commands_pb2.Message()
         PromptForMsg(msg)
-        port = input("Input serial port (/dev/ttyACM0): ").strip() or '/dev/ttyACM0'
         with serial.Serial(port, 115200, timeout=1) as s:
             out = msg.SerializeToString()
             s.write(out)
